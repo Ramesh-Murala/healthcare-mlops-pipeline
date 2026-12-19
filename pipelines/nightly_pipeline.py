@@ -178,7 +178,7 @@ def task_run_inference(df):
     ]
     
     X = df[feature_cols]
-    df["risk_score"] = model.predict_proba(X)[:, 1].round(4)
+    df["risk_score"] = model.predict_proba(X)[:, 1]
     # Keep the observed synthetic label intact so prediction errors remain
     # auditable in the scored output instead of being overwritten.
     df["predicted_risk_label"] = model.predict(X)

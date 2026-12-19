@@ -121,7 +121,7 @@ def test_batch_inference_preserves_ground_truth_label(monkeypatch):
                 "high_claim_frequency", "high_cost_member", "multiple_chronic",
                 "high_medication_burden", "risk_indicator",
             ]
-            return np.array([[0.1, 0.9], [0.8, 0.2]])
+            return np.array([[0.49999, 0.50001], [0.50001, 0.49999]])
 
         def predict(self, features):
             return np.array([1, 0])
@@ -136,6 +136,7 @@ def test_batch_inference_preserves_ground_truth_label(monkeypatch):
 
     scored = pipeline.task_run_inference(featured)
 
+    assert scored["risk_score"].tolist() == [0.50001, 0.49999]
     assert scored["risk_label"].tolist() == [0, 1]
     assert scored["predicted_risk_label"].tolist() == [1, 0]
     assert scored["risk_category"].tolist() == ["High Risk", "Low Risk"]
